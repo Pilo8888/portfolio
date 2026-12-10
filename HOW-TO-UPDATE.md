@@ -44,4 +44,4 @@ At the top of `src/index.css`.
 
 ## Git note for this computer
 
-Git's data for this project is kept in `D:\project\pilo-portfolio.git` (beside the project folder) because of a file-locking problem inside the project folder. **Don't delete that folder.** Git commands work normally.
+Git's data for this project is kept in `D:\project\Pilo projects\pilo-portfolio.git` (beside the project folder) because of a file-locking problem inside the project folder. **Don't delete that folder.** Git commands work normally.

@@ -4,7 +4,7 @@ const FILE_PATH = 'src/data/content.json'
 
 export async function saveToGitHub(env, content) {
   if (!env.GITHUB_TOKEN) throw new Error('GITHUB_TOKEN is not set on the server.')
-  const owner = env.GITHUB_OWNER || 'Myworkshop-Dev'
+  const owner = env.GITHUB_OWNER || 'Pilo8888'
   const repo = env.GITHUB_REPO || 'portfolio'
   const branch = env.GITHUB_BRANCH || 'main'
   const url = `https://api.github.com/repos/${owner}/${repo}/contents/${FILE_PATH}`

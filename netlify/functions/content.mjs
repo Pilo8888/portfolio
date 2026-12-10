@@ -7,7 +7,7 @@
 //    AUTH_SECRET      a long random string used to sign codes and sessions
 //    RESEND_API_KEY   API key from resend.com (sends the code email)
 //    GITHUB_TOKEN     fine-grained GitHub token with "Contents: Read and write" on the portfolio repo
-//  Optional: MAIL_FROM, GITHUB_OWNER (default Myworkshop-Dev), GITHUB_REPO (default portfolio),
+//  Optional: MAIL_FROM, GITHUB_OWNER (default Pilo8888), GITHUB_REPO (default portfolio),
 //            GITHUB_BRANCH (default main)
 // ─────────────────────────────────────────────
 import { handleContentAction, sendCodeWithResend } from '../../server/contentApi.js'
