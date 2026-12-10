@@ -1,5 +1,3 @@
-import PenaltyGame from './PenaltyGame.jsx'
-
 export default function Hero({ profile }) {
   return (
     <section className="hero" id="top">
@@ -32,7 +30,6 @@ export default function Hero({ profile }) {
             </div>
           )}
         </div>
-        <PenaltyGame />
       </div>
     </section>
   )

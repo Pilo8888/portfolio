@@ -89,34 +89,62 @@
   }
 }
 
+/* ───────── 3D background (drawn by Background3D.jsx) ───────── */
+.bg3d {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 0%, #0d1a33 0%, var(--bg) 60%);
+}
+
+.bg3d canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* two slow, soft lights drifting behind everything */
+.bg3d::before,
+.bg3d::after {
+  content: '';
+  position: absolute;
+  width: 70vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: drift 38s ease-in-out infinite alternate;
+}
+
+.bg3d::before {
+  top: -30vmax;
+  right: -20vmax;
+  background: radial-gradient(circle, rgb(56 189 248 / 0.13), transparent 62%);
+}
+
+.bg3d::after {
+  bottom: -38vmax;
+  left: -24vmax;
+  background: radial-gradient(circle, rgb(251 113 133 / 0.08), transparent 62%);
+  animation-duration: 46s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(-8vmax, 6vmax, 0) scale(1.12);
+  }
+}
+
 /* ───────── hero ───────── */
 .hero {
   position: relative;
-  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: min(82vh, 780px);
   padding-block: clamp(3.5rem, 9vw, 6.5rem);
-}
-
-.hero::before {
-  /* soft glow behind the hero */
-  content: '';
-  position: absolute;
-  inset: -20% -10% auto auto;
-  width: 60vw;
-  max-width: 760px;
-  aspect-ratio: 1;
-  background: radial-gradient(circle, rgb(56 189 248 / 0.16), transparent 65%);
-  pointer-events: none;
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: auto auto -30% -10%;
-  width: 45vw;
-  max-width: 560px;
-  aspect-ratio: 1;
-  background: radial-gradient(circle, rgb(251 113 133 / 0.09), transparent 65%);
-  pointer-events: none;
 }
 
 .hero-grid {
@@ -167,7 +195,7 @@
 }
 
 .hero-name {
-  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-size: clamp(2.5rem, 6.4vw, 4.4rem);
   font-weight: 700;
   line-height: 1.08;
   margin: 0 0 1.25rem;
@@ -216,115 +244,6 @@
   font-family: var(--font-mono);
   color: var(--text);
   font-size: 0.85rem;
-}
-
-/* ───────── penalty game ───────── */
-.game {
-  margin: 0;
-  padding: 1.1rem;
-  display: grid;
-  gap: 0.9rem;
-  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7);
-}
-
-.game-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  flex-wrap: wrap;
-}
-
-.game-title {
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: 1rem;
-}
-
-.game-sub {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.game-score {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-head);
-  font-variant-numeric: tabular-nums;
-}
-
-.dots {
-  display: flex;
-  gap: 0.35rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.dots li {
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 50%;
-  border: 2px solid var(--line);
-}
-
-.dots li.goal {
-  background: var(--main);
-  border-color: var(--main);
-}
-
-.dots li.save {
-  background: var(--second);
-  border-color: var(--second);
-}
-
-.game-screen {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  line-height: 0;
-}
-
-.game canvas {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 240 / 150;
-  image-rendering: pixelated;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.game-msg {
-  position: absolute;
-  left: 50%;
-  bottom: 0.6rem;
-  transform: translateX(-50%);
-  max-width: calc(100% - 1.2rem);
-  width: max-content;
-  text-align: center;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.35;
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  background: rgb(6 14 28 / 0.82);
-  color: var(--text);
-  pointer-events: none;
-}
-
-.game-controls {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.6rem;
-}
-
-.game-controls .btn {
-  padding-inline: 0.5rem;
-}
-
-.game-again {
-  width: 100%;
 }
 
 /* ───────── about ───────── */
@@ -548,6 +467,59 @@
 .project:hover {
   transform: translateY(-4px);
   border-color: rgb(56 189 248 / 0.45);
+}
+
+/* live preview: a small browser window with the real app inside */
+.preview {
+  display: block;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background: #0a1324;
+  text-decoration: none;
+}
+
+.preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.preview-bar i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.preview-bar span {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--main);
+}
+
+.preview-screen {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.preview iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 800px;
+  border: 0;
+  background: #fff;
+  transform: scale(var(--scale, 0.25));
+  transform-origin: 0 0;
+  pointer-events: none; /* a click opens the app full size instead */
 }
 
 .project img {

@@ -1,4 +1,4 @@
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import { handleContentAction, sendCodeWithResend } from './server/contentApi.js'
@@ -44,9 +44,30 @@ function localContentApi() {
   }
 }
 
+// During `npm run dev`, serve each project demo in public/demos/<name>/ with its own index.html
+// (the live site on Netlify does this by itself).
+function localDemos() {
+  return {
+    name: 'local-demos',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const match = /^\/demos\/([\w-]+)\/(?!assets\/)[^.?]*(\?.*)?$/.exec(req.url)
+        if (!match) return next()
+        try {
+          const html = await readFile(`public/demos/${match[1]}/index.html`)
+          res.setHeader('Content-Type', 'text/html')
+          res.end(html)
+        } catch {
+          next()
+        }
+      })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), localContentApi()],
+  plugins: [react(), localContentApi(), localDemos()],
   server: {
     host: '127.0.0.1', // so http://localhost:5173 and http://127.0.0.1:5173 both work in every browser
     port: 5173,

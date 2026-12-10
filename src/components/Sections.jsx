@@ -1,3 +1,4 @@
+import LivePreview from './LivePreview.jsx'
 import { useState } from 'react'
 import Section from './Section.jsx'
 
@@ -102,11 +103,15 @@ export function Experience({ experience }) {
 
 export function Projects({ projects }) {
   return (
-    <Section id="projects" kicker="Projects" title="Things I've built">
+    <Section id="projects" kicker="Projects" title="Things I've built" intro="Each card shows the real app running. Click a preview to open it full size.">
       <div className="projects-grid">
         {projects.map((p) => (
           <article className="project card" key={p.title}>
-            {p.image && <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" />}
+            {p.link ? (
+              <LivePreview src={p.link} title={p.title} />
+            ) : (
+              p.image && <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" />
+            )}
             <div className="project-body">
               <h3>{p.title}</h3>
               <p>{p.description}</p>

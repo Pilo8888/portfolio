@@ -45,3 +45,10 @@ At the top of `src/index.css`.
 ## Git note for this computer
 
 Git's data for this project is kept in `D:\project\Pilo projects\pilo-portfolio.git` (beside the project folder) because of a file-locking problem inside the project folder. **Don't delete that folder.** Git commands work normally.
+
+## Project cards with a live preview
+
+Each project card shows the real app running. The apps are built copies kept in `public/demos/`.
+
+- A card shows a live preview when its **Live demo link** is filled in (for these three: `/demos/ai-time-machine/`, `/demos/github-explorer/`, `/demos/redux-kanban/`).
+- After changing one of those projects, rebuild the copies with `node scripts/build-demos.mjs`, then commit and push. The script expects the project folders next to this one.

@@ -98,7 +98,7 @@ h3 {
 }
 
 .section:nth-of-type(even) {
-  background: var(--bg-soft);
+  background: rgb(11 21 40 / 0.55);
 }
 
 .section-head {
@@ -202,7 +202,7 @@ h3 {
 
 /* ───────── cards & chips ───────── */
 .card {
-  background: var(--surface);
+  background: rgb(15 27 49 / 0.86);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }

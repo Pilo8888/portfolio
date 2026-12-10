@@ -9,3 +9,14 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Project demos in public/demos/ are single-page apps: send their inner links to their own index.html
+[[redirects]]
+  from = "/demos/github-explorer/*"
+  to = "/demos/github-explorer/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/demos/redux-kanban/*"
+  to = "/demos/redux-kanban/index.html"
+  status = 200

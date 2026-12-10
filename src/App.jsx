@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState } from 'react'
 import './components/sections.css'
+import Background3D from './components/Background3D.jsx'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import { About, Skills, Experience, Projects, Education, Contact, Footer } from './components/Sections.jsx'
@@ -48,8 +49,8 @@ export default function App() {
   const links = [
     { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
-    { id: 'experience', label: 'Experience' },
     ...(hasProjects ? [{ id: 'projects', label: 'Projects' }] : []),
+    { id: 'experience', label: 'Experience' },
     { id: 'contact', label: 'Contact' },
   ]
 
@@ -67,13 +68,14 @@ export default function App() {
 
   return (
     <>
+      <Background3D />
       <Nav links={links} profile={profile} />
       <main>
         <Hero profile={profile} />
         <About profile={profile} />
         <Skills skills={skills} />
-        <Experience experience={experience} />
         {hasProjects && <Projects projects={projects} />}
+        <Experience experience={experience} />
         <Education education={education} />
         <Contact profile={profile} />
       </main>

@@ -1,6 +1,6 @@
 # Christian Pilo · Portfolio
 
-A retro pixel-art personal portfolio built with React + Vite.
+A personal portfolio with an animated 3D background, built with React + Vite.
 
 - `npm install`: install packages (first time only)
 - `npm run dev`: run locally at http://localhost:5173

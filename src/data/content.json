@@ -142,7 +142,47 @@
       "highlights": []
     }
   ],
-  "projects": [],
+  "projects": [
+    {
+      "title": "AI Time Machine",
+      "description": "Type the start of a sentence and watch language models from different years finish it side by side. Everything runs in the browser, with no server and no API key.",
+      "image": "",
+      "link": "/demos/ai-time-machine/",
+      "code": "https://github.com/Pilo8888/AI-Time-Machine",
+      "tags": [
+        "TypeScript",
+        "React",
+        "transformers.js",
+        "WebGPU"
+      ]
+    },
+    {
+      "title": "GitHub Explorer",
+      "description": "Search GitHub users and repositories and browse their details, with cached and paginated requests to the GitHub API.",
+      "image": "",
+      "link": "/demos/github-explorer/",
+      "code": "https://github.com/Pilo8888/Query-Github-Explorer",
+      "tags": [
+        "TypeScript",
+        "React Query",
+        "React Router",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "title": "Redux Kanban",
+      "description": "A Kanban board with boards, columns and drag-and-drop cards, filters and a light and dark theme. State is managed with Redux Toolkit.",
+      "image": "",
+      "link": "/demos/redux-kanban/",
+      "code": "https://github.com/Pilo8888/pro-redux-kanban",
+      "tags": [
+        "JavaScript",
+        "Redux Toolkit",
+        "React Router",
+        "Drag and drop"
+      ]
+    }
+  ],
   "education": [
     {
       "school": "Tarlac State University",
