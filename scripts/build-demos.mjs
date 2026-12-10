@@ -12,6 +12,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const portfolio = path.resolve(here, '..')
 const siblings = path.resolve(portfolio, '..')
+// Used by build-pages.mjs, when the site is served from a sub-path such as /portfolio/
+const prefix = (process.env.SITE_BASE ?? '/').replace(/\/$/, '')
+const outRoot = process.env.DEMOS_OUT ? path.resolve(process.env.DEMOS_OUT) : path.join(portfolio, 'public', 'demos')
 
 // replace: small edits made in memory while building, so apps with a router work under /demos/<slug>/
 const DEMOS = [
@@ -45,7 +48,7 @@ for (const demo of DEMOS) {
   }
   // use each project's own copy of Vite, so its plugins and settings match
   const { build } = await import(pathToFileURL(path.join(root, 'node_modules/vite/dist/node/index.js')).href)
-  const base = `/demos/${demo.slug}/`
+  const base = `${prefix}/demos/${demo.slug}/`
   let replaced = !demo.replace
   process.env.BASE_PATH = base
   process.chdir(root) // so the project's own Tailwind and PostCSS settings are found
@@ -53,7 +56,7 @@ for (const demo of DEMOS) {
     root,
     base,
     logLevel: 'warn',
-    build: { outDir: path.join(portfolio, 'public', 'demos', demo.slug), emptyOutDir: true },
+    build: { outDir: path.join(outRoot, demo.slug), emptyOutDir: true },
     plugins: demo.replace
       ? [
           {
@@ -75,5 +78,5 @@ for (const demo of DEMOS) {
     console.error(`Warning: ${demo.slug}: could not set the router base (${demo.replace.file} has changed).`)
     process.exitCode = 1
   }
-  console.log(`Built ${demo.slug} -> public/demos/${demo.slug}/`)
+  console.log(`Built ${demo.slug} -> ${path.join(outRoot, demo.slug)}`)
 }

@@ -101,6 +101,9 @@ export function Experience({ experience }) {
   )
 }
 
+// Links that start with / (the bundled demos) must follow the site's base path, e.g. /portfolio/ on GitHub Pages.
+const onSite = (url) => (url.startsWith('/') ? import.meta.env.BASE_URL.replace(/\/$/, '') + url : url)
+
 export function Projects({ projects }) {
   return (
     <Section id="projects" kicker="Projects" title="Things I've built" intro="Each card shows the real app running. Click a preview to open it full size.">
@@ -108,7 +111,7 @@ export function Projects({ projects }) {
         {projects.map((p) => (
           <article className="project card" key={p.title}>
             {p.link ? (
-              <LivePreview src={p.link} title={p.title} />
+              <LivePreview src={onSite(p.link)} title={p.title} />
             ) : (
               p.image && <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" />
             )}
@@ -126,7 +129,7 @@ export function Projects({ projects }) {
               )}
               <div className="project-links">
                 {p.link && (
-                  <a href={p.link} target="_blank" rel="noreferrer">
+                  <a href={onSite(p.link)} target="_blank" rel="noreferrer">
                     Live demo ↗
                   </a>
                 )}

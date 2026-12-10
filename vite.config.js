@@ -67,6 +67,8 @@ function localDemos() {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // SITE_BASE is set by scripts/build-pages.mjs when the site is served from a sub-path (GitHub Pages)
+  base: process.env.SITE_BASE || '/',
   plugins: [react(), localContentApi(), localDemos()],
   server: {
     host: '127.0.0.1', // so http://localhost:5173 and http://127.0.0.1:5173 both work in every browser

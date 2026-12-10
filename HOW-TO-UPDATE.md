@@ -52,3 +52,12 @@ Each project card shows the real app running. The apps are built copies kept in 
 
 - A card shows a live preview when its **Live demo link** is filled in (for these three: `/demos/ai-time-machine/`, `/demos/github-explorer/`, `/demos/redux-kanban/`).
 - After changing one of those projects, rebuild the copies with `node scripts/build-demos.mjs`, then commit and push. The script expects the project folders next to this one.
+
+## Publishing to GitHub Pages
+
+The public address is **https://pilo8888.github.io/portfolio/**. GitHub serves it from the `gh-pages` branch.
+
+1. Run `npm run build:pages`. It builds the site and the three demos into `dist-pages/`.
+2. Put the contents of `dist-pages/` on the `gh-pages` branch and push it.
+
+The hidden update board needs a server, so it does not work on GitHub Pages. Edit `src/data/content.json` by hand instead.
